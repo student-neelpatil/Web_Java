@@ -1,8 +1,10 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+// @Component
+@Service
 public class EmailService implements NotificationService{
     @Override
     public  void sendNotification(){
