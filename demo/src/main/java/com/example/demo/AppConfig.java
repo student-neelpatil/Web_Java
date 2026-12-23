@@ -9,9 +9,9 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan(basePackages = "com.example.demo")
 public class AppConfig {
  
-    @Bean
+    // @Bean
 
-    public OrderService orderService(Payment payment, NotificationService notificationService) {
-        return new OrderService(payment, notificationService);
-    }
+    // public OrderService orderService(Payment payment, NotificationService notificationService) {
+    //     return new OrderService(payment, notificationService);
+    // }
 }

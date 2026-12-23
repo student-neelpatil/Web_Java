@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 // import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
  @Service
 public class OrderService {
 
+   
     NotificationService notification;
     PaymentService payment;
 
@@ -22,12 +24,19 @@ public class OrderService {
     //     this.notification=notification;
     // } 
 
-    public OrderService(Payment payment, NotificationService notificationService) {
-
-
-        this.payment = (PaymentService) payment;
-        this.notification = notificationService;
+    @Autowired
+      public OrderService(
+            PaymentService payment,
+            @Qualifier("emailService") NotificationService notification) {
+        this.payment = payment;
+        this.notification = notification;
     }
+ 
+    // @Autowired
+    // public void setOrderService(PaymentService payment,NotificationService notification){
+    //     this.payment=payment;
+    //     this.notification=notification;
+    // }
 
     void placeOrder() {
 
