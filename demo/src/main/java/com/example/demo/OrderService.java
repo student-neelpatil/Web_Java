@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 // import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import com.mysql.cj.x.protobuf.MysqlxCrud.Order;
+
 // //@Component
  @Service
 public class OrderService {
@@ -12,12 +14,6 @@ public class OrderService {
    
     NotificationService notification;
     PaymentService payment;
-
-    // @Autowired
-    // public OrderService(NotificationService notification, PaymentService payment) {
-    //     this.notification = notification;
-    //     this.payment = payment;
-    // }
 
 
     // public OrderService(NotificationService notification){
@@ -32,12 +28,31 @@ public class OrderService {
         this.payment = payment;
         this.notification = notification;
     }
+
+    // @Autowired
+    // public OrderService(PaymentService payment){
+    //    this.payment=payment;
+    // }
+
+    //create bean of OrderService and inject the dependencies PaymentService and NotificationService using setter injection.
  
     // @Autowired
     // public void setOrderService(PaymentService payment,NotificationService notification){
     //     this.payment=payment;
     //     this.notification=notification;
     // }
+
+    // @Autowired
+    // public void setNotification(NotificationService notification) {
+    //     this.notification = notification;
+    // }
+
+    // @Autowired
+    // public void setPayment(PaymentService payment) {
+    //     this.payment = payment;
+    // }
+    
+
 
     void placeOrder() {
 
