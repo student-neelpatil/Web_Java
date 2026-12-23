@@ -27,7 +27,8 @@ public class OrderService {
     @Autowired
       public OrderService(
             PaymentService payment,
-            @Qualifier("emailService") NotificationService notification) {
+           // @Qualifier("emailService")//or
+            @Qualifier("es")NotificationService notification) {
         this.payment = payment;
         this.notification = notification;
     }
