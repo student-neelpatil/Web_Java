@@ -1,4 +1,5 @@
 package main.java.com.example.demo.Services;
+import main.java.com.example.demo.Repository.StudentRepository;
 
 @Service
 public class StudentService {

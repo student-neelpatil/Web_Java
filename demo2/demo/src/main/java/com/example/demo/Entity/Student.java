@@ -4,7 +4,7 @@ import javax.annotation.processing.Generated;
 
 @Entity
 @Table(name="student")
-public class student {
+public class Student {
 
     @Id
     @GeneratedValue(Strategy=GenerationType.IDENTITY)
@@ -16,7 +16,7 @@ public class student {
     @Column(name="age")
     private int age;
 
-    public student(String name, int age) {
+    public Student(String name, int age) {
         this.name = name;
         this.age = age;
     }
