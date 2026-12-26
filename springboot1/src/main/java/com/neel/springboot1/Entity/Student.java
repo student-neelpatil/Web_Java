@@ -1,8 +1,16 @@
 package com.neel.springboot1.Entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name="student")
 public class Student {
+
     
+    @Id
+    private Long id;
     private String name;
     private int age;
     private String email;
@@ -11,7 +19,8 @@ public class Student {
 
 
     
-    public Student(String name, int age, String email, int rollNo, String subject) {
+    public Student(Long id,String name, int age, String email, int rollNo, String subject) {
+        this.id=id;
         this.name = name;
         this.age = age;
         this.email = email;
@@ -19,7 +28,13 @@ public class Student {
         this.subject = subject;
     }
 
+
     
+
+   public void setId(Long id){
+      this.id=id;
+   }
+
     public String getName() {
         return name;
     }
@@ -50,8 +65,11 @@ public class Student {
     public void setSubject(String subject) {
         this.subject = subject;
     }
-
     
+    public Long getId() {
+        return id;
+    }
+
 
 
 }
