@@ -1,20 +1,37 @@
-package main.java.com.example.demo;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+package com.example.demo;
 
-import main.java.com.example.demo.Controller.StudentController;
+import java.io.File;
 
-public class Main
-{
-    
-    public static void main(String[] args) {
-       ApplicationContext context =new AnnotationConfigApplicationContext(AppConfig.class);
+import org.apache.catalina.Context;
+import org.apache.catalina.startup.Tomcat;
+import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+import org.springframework.web.servlet.DispatcherServlet;
 
-     
-       StudentController studentController = context.getBean(StudentController.class);
-        
-       Student student = new Student();
+public class Main {
 
-       studentController.addStudent(student);
+    public static void main(String[] args) throws Exception {
+        Tomcat tomcat = new Tomcat();
+        tomcat.setPort(8080);
+        tomcat.getConnector();
+
+        String contextPath = "";
+        String baseDoc = new File("src/main/webapp").getAbsolutePath();
+
+        Context context = tomcat.addContext(contextPath, baseDoc);
+
+        AnnotationConfigWebApplicationContext webContext = new AnnotationConfigWebApplicationContext();
+        webContext.register(AppConfig.class);
+        webContext.setServletContext(context.getServletContext());
+        webContext.refresh();
+
+        DispatcherServlet dispatcherServlet = new DispatcherServlet(webContext);
+
+        Tomcat.addServlet(context, "dispatcher", dispatcherServlet).setLoadOnStartup(1);
+        context.addServletMappingDecoded("/", "dispatcher");
+
+        tomcat.start();
+        System.out.println("Server started at http://localhost:8080");
+
+        tomcat.getServer().await();
     }
 }
