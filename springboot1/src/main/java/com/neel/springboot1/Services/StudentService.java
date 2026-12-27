@@ -33,38 +33,54 @@ public class StudentService {
 
 
     public List<Studentdto>getAllStudentsService(){
-        Student st=new Student();
+       
 
        if(studentrepo.findAll().isEmpty()){
           throw new CustomException("there is no student data", HttpStatus.NOT_FOUND);
        } 
+ 
 
-       Studentdto dto=new Studentdto();
-       dto.setName(st.getName());
-       dto.setAge(st.getAge());
+        List<Student> students= studentrepo.findAll();
+
     
-        return studentrepo.findAll();
+
+        //return students.stream().map(Studentdto::mapToDTO).toList();
+
+        //or
+
+        return students.stream().map(student->Studentdto.mapToDTO(student)).toList();
+
+      
+    
+      
     }
 
 
 
     public Studentdto getStudentByIdService(Long id){
-          return studentrepo.findById(id).orElseThrow(() ->
+
+           Student student= studentrepo.findById(id).orElseThrow(() ->
             new CustomException(
                 "Student not found with id: " + id,
                 HttpStatus.NOT_FOUND
             )
+
+
         );
+
+        return Studentdto.mapToDTO(student);
     }
 
     public void updateStudentService(Long id, Studentdto updatedStudent){
 
-        Studentdto existedStudent=studentrepo.findById(id).orElseThrow(() ->
+        Student existedStudent=studentrepo.findById(id).orElseThrow(() ->
             new CustomException(
                 "Student not found with id: " + id,
                 HttpStatus.NOT_FOUND
             )
         );
+
+    
 
        existedStudent.setName(updatedStudent.getName());
 
