@@ -15,9 +15,9 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private int age;
+    private Integer age;
     private String email;
-    private int rollNo;
+    private Integer rollNo;
     private String subject;
 
 
