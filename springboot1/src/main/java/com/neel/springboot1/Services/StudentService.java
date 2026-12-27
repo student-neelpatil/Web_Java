@@ -29,6 +29,9 @@ public class StudentService {
 
 
     public List<Student>getAllStudentsService(){
+       if(studentrepo.findAll().isEmpty()){
+          throw new CustomException("there is no student data", HttpStatus.NOT_FOUND);
+       } 
         return studentrepo.findAll();
     }
     
