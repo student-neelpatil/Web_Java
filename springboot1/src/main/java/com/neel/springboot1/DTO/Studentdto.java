@@ -94,6 +94,18 @@ public class Studentdto {
     }
 
 
+    public static Studentdto mapToDTO(Student student) {
+
+    Studentdto dto = new Studentdto();
+
+    dto.setName(student.getName());
+    dto.setAge(student.getAge());
+    dto.setEmail(student.getEmail());
+    dto.setRollNo(student.getRollNo());
+
+    return dto;
+}
+
 
     
 

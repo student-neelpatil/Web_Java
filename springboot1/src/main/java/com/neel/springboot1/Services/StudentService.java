@@ -19,12 +19,14 @@ public class StudentService {
         this.studentrepo=studentrepo;
     }
 
-       public void createStudentService(Studentdto student){
-          String email = student.getEmail();
+       public void createStudentService(Studentdto studentdto){
+          String email = studentdto.getEmail();
 
         if(studentrepo.existsByEmail(email)){
             throw new CustomException("Student with this email already exists",HttpStatus.ALREADY_REPORTED);
         }
+
+        Student student=studentdto.mapToEntity();
 
           studentrepo.save(student);
     }
