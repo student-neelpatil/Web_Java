@@ -7,6 +7,7 @@ import com.neel.springboot1.Entity.Student;
 @Repository
 public interface StudentRepo extends JpaRepository<Student, Long> {
 
+
     boolean existsByEmail(String email);
 
 }

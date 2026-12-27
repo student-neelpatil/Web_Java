@@ -1,5 +1,7 @@
 package com.neel.springboot1.Services;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +26,11 @@ public class StudentService {
         }
           studentrepo.save(student);
     }
+
+
+    public List<Student>getAllStudentsService(){
+        return studentrepo.findAll();
+    }
+    
 
 }
