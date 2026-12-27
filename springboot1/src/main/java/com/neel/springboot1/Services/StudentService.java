@@ -1,6 +1,7 @@
 package com.neel.springboot1.Services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,10 @@ public class StudentService {
           throw new CustomException("there is no student data", HttpStatus.NOT_FOUND);
        } 
         return studentrepo.findAll();
+    }
+
+    public Optional<Student> getStudentByIdService(Long id){
+        return studentrepo.findById(id);
     }
     
 
