@@ -22,7 +22,7 @@ public class Student {
 
 
     
-    public Student(Long id,String name, int age, String email, int rollNo, String subject) {
+    public Student(Long id,String name, Integer age, String email, Integer rollNo, String subject) {
         this.id=id;
         this.name = name;
         this.age = age;
@@ -47,10 +47,10 @@ public class Student {
     public void setName(String name) {
         this.name = name;
     }
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
     public String getEmail() {
@@ -59,10 +59,10 @@ public class Student {
     public void setEmail(String email) {
         this.email = email;
     }
-    public int getRollNo() {
+    public Integer getRollNo() {
         return rollNo;
     }
-    public void setRollNo(int rollNo) {
+    public void setRollNo(Integer rollNo) {
         this.rollNo = rollNo;
     }
     public String getSubject() {
