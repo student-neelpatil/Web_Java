@@ -37,12 +37,12 @@ public class StudentService {
     }
 
     public Optional<Student> getStudentByIdService(Long id){
-        Optional<Student> student =studentrepo.findById(id);
-        if(!studentrepo.existsById(id)){
-            throw new CustomException("Student not found with id: " + id, HttpStatus.NOT_FOUND);
-        }
-
-        return student;
+          return Optional.of(studentrepo.findById(id).orElseThrow(() ->
+            new CustomException(
+                "Student not found with id: " + id,
+                HttpStatus.NOT_FOUND
+            )
+        ));
     }
     
 

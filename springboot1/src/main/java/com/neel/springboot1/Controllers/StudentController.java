@@ -42,7 +42,7 @@ public class StudentController {
    
 
    @GetMapping("/{id}")
-   public Optional<Student> getStudentById(@PathVariableLong id) {
+   public Optional<Student> getStudentById(@PathVariable Long id) {
        return studentService.getStudentByIdService(id);
    }
    
