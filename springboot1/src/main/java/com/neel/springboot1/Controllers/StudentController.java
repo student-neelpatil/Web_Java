@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,8 +41,8 @@ public class StudentController {
    
 
    @GetMapping("/students/{id}")
-   public Student getStudentById(@RequestParam Long id) {
-       return studentService.getStudentByIdService(id).orElseThrow(() ->new RuntimeException("Student not found with id: " + id));
+   public Optional<Student> getStudentById(@RequestParam Long id) {
+       return studentService.getStudentByIdService(id);
    }
    
     
