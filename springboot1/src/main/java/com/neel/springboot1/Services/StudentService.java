@@ -36,13 +36,13 @@ public class StudentService {
         return studentrepo.findAll();
     }
 
-    public Optional<Student> getStudentByIdService(Long id){
-          return Optional.of(studentrepo.findById(id).orElseThrow(() ->
+    public Student getStudentByIdService(Long id){
+          return studentrepo.findById(id).orElseThrow(() ->
             new CustomException(
                 "Student not found with id: " + id,
                 HttpStatus.NOT_FOUND
             )
-        ));
+        );
     }
     
 
