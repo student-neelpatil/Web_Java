@@ -2,6 +2,8 @@ package com.neel.springboot1.DTO;
 
 import org.hibernate.validator.constraints.Length;
 
+import com.neel.springboot1.Entity.Student;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -77,6 +79,20 @@ public class Studentdto {
     public void setSubject(String subject) {
         this.subject = subject;
     }
+
+    public Student mapToEntity() {
+
+        Student student = new Student();
+
+        student.setName(this.name);
+        student.setAge(this.age);
+        student.setEmail(this.email);
+        student.setRollNo(this.rollNo);
+        student.setSubject(this.subject);
+
+        return student;
+    }
+
 
 
     

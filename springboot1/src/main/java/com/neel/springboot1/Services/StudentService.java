@@ -25,16 +25,26 @@ public class StudentService {
         if(studentrepo.existsByEmail(email)){
             throw new CustomException("Student with this email already exists",HttpStatus.ALREADY_REPORTED);
         }
+
           studentrepo.save(student);
     }
 
 
     public List<Studentdto>getAllStudentsService(){
+        Student st=new Student();
+
        if(studentrepo.findAll().isEmpty()){
           throw new CustomException("there is no student data", HttpStatus.NOT_FOUND);
        } 
+
+       Studentdto dto=new Studentdto();
+       dto.setName(st.getName());
+       dto.setAge(st.getAge());
+    
         return studentrepo.findAll();
     }
+
+
 
     public Studentdto getStudentByIdService(Long id){
           return studentrepo.findById(id).orElseThrow(() ->

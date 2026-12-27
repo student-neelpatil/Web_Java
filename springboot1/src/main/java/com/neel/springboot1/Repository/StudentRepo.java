@@ -6,7 +6,7 @@ import com.neel.springboot1.DTO.Studentdto;
 import com.neel.springboot1.Entity.Student;
 
 @Repository
-public interface StudentRepo extends JpaRepository<Studentdto, Long> {
+public interface StudentRepo extends JpaRepository<Student, Long> {
 
 
     boolean existsByEmail(String email);
