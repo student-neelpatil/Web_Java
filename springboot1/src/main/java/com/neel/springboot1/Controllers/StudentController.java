@@ -2,6 +2,7 @@ package com.neel.springboot1.Controllers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.service.annotation.DeleteExchange;
 
 import com.neel.springboot1.Entity.Student;
 import com.neel.springboot1.Services.StudentService;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -51,12 +53,11 @@ public class StudentController {
    @PutMapping("students/{id}")
    public void updateStudent(@PathVariable Long id, @RequestBody Student updatedStudent) {
        
-         studentService.updateStudentService(id, updatedStudent);
-
-       
-       
+         studentService.updateStudentService(id, updatedStudent);   
    }
     
-
-
+   @DeleteMapping("/students/{id}")
+   public void deleteStudent(@PathVariable Long id) {
+       studentService.deleteByIdService(id);
+   }
 }
