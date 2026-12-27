@@ -59,6 +59,14 @@ public class StudentService {
        studentrepo.save(existedStudent);
 
     }
+
+    public void deleteByIdService(Long id){
+        if(!studentrepo.existsById(id)){
+            throw  new CustomException("Student not existed with this id:"+ id,HttpStatus.NOT_FOUND);
+        }
+
+        studentrepo.deleteById(id);
+    }
     
 
 }
