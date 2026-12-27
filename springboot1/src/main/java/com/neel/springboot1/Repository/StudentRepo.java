@@ -10,4 +10,5 @@ public interface StudentRepo extends JpaRepository<Student, Long> {
 
     boolean existsByEmail(String email);
 
+    boolean existsById(Long id);
 }

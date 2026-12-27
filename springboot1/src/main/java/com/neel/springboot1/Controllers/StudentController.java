@@ -14,6 +14,7 @@ import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
@@ -40,8 +41,8 @@ public class StudentController {
    }
    
 
-   @GetMapping("/students/{id}")
-   public Optional<Student> getStudentById(@RequestParam Long id) {
+   @GetMapping("/{id}")
+   public Optional<Student> getStudentById(@PathVariableLong id) {
        return studentService.getStudentByIdService(id);
    }
    
