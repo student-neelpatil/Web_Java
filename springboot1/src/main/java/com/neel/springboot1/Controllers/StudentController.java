@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.service.annotation.DeleteExchange;
 
+import com.neel.springboot1.DTO.Studentdto;
 import com.neel.springboot1.Entity.Student;
 import com.neel.springboot1.Services.StudentService;
 
@@ -34,24 +35,24 @@ public class StudentController {
     }
     
     @PostMapping("/create")
-    public void  createStudent(@Valid @RequestBody Student student) {
+    public void  createStudent(@Valid @RequestBody Studentdto student) {
           studentService.createStudentService(student);
 
    }
 
    @GetMapping("/students")
-   public List<Student>getAllStudents() {
+   public List<Studentdto>getAllStudents() {
        return studentService.getAllStudentsService();
    }
    
 
    @GetMapping("/{id}")
-   public Student getStudentById(@Valid @PathVariable Long id) {
+   public Studentdto getStudentById(@Valid @PathVariable Long id) {
        return studentService.getStudentByIdService(id);
    }
    
    @PutMapping("students/{id}")
-   public void updateStudent(@Valid @PathVariable Long id, @RequestBody Student updatedStudent) {
+   public void updateStudent(@Valid @PathVariable Long id, @RequestBody Studentdto updatedStudent) {
        
          studentService.updateStudentService(id, updatedStudent);   
    }
