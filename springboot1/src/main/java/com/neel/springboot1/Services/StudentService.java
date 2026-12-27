@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import com.neel.springboot1.DTO.Studentdto;
 import com.neel.springboot1.Entity.Student;
 import com.neel.springboot1.Exceptions.CustomException;
 import com.neel.springboot1.Repository.StudentRepo;
@@ -18,7 +19,7 @@ public class StudentService {
         this.studentrepo=studentrepo;
     }
 
-       public void createStudentService(Student student){
+       public void createStudentService(Studentdto student){
           String email = student.getEmail();
 
         if(studentrepo.existsByEmail(email)){
@@ -28,14 +29,14 @@ public class StudentService {
     }
 
 
-    public List<Student>getAllStudentsService(){
+    public List<Studentdto>getAllStudentsService(){
        if(studentrepo.findAll().isEmpty()){
           throw new CustomException("there is no student data", HttpStatus.NOT_FOUND);
        } 
         return studentrepo.findAll();
     }
 
-    public Student getStudentByIdService(Long id){
+    public Studentdto getStudentByIdService(Long id){
           return studentrepo.findById(id).orElseThrow(() ->
             new CustomException(
                 "Student not found with id: " + id,
@@ -44,9 +45,9 @@ public class StudentService {
         );
     }
 
-    public void updateStudentService(Long id, Student updatedStudent){
+    public void updateStudentService(Long id, Studentdto updatedStudent){
 
-        Student existedStudent=studentrepo.findById(id).orElseThrow(() ->
+        Studentdto existedStudent=studentrepo.findById(id).orElseThrow(() ->
             new CustomException(
                 "Student not found with id: " + id,
                 HttpStatus.NOT_FOUND
