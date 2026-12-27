@@ -44,6 +44,21 @@ public class StudentService {
             )
         );
     }
+
+    public void updateStudentService(Long id, Student updatedStudent){
+
+        Student existedStudent=studentrepo.findById(id).orElseThrow(() ->
+            new CustomException(
+                "Student not found with id: " + id,
+                HttpStatus.NOT_FOUND
+            )
+        );
+
+       existedStudent.setName(updatedStudent.getName());
+
+       studentrepo.save(existedStudent);
+
+    }
     
 
 }
