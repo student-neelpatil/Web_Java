@@ -14,12 +14,13 @@ import com.neel.springboot1.Entity.Student;
 public class Springboot1Application {
 
 	public static void main(String[] args) {
-		ApplicationContext context=SpringApplication.run(Springboot1Application.class, args);
+		//ApplicationContext context=//
+		SpringApplication.run(Springboot1Application.class, args);
 
-		Student student=new Student();
+		// Student student=new Student();
         
-		StudentController studentcontroller=context.getBean(StudentController.class);
-		studentcontroller.createStudent(student);
+		// StudentController studentcontroller=context.getBean(StudentController.class);
+		// studentcontroller.createStudent(student);
 
 	}
 

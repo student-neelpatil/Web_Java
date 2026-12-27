@@ -2,6 +2,8 @@ package com.neel.springboot1.Exceptions;
 
 
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 
@@ -9,9 +11,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalExceptionHandler {
     
 
-    @ExceptionHandler(StudentExisted.class)
-    public String handleexistedexception(StudentExisted ex){
-        return ex.getMessage();
+    @ExceptionHandler(CustomException.class)
+    public ResponseEntity<String> handleexistedexception(CustomException ex){
+       
+       return  ResponseEntity.status(ex.getStatus()).body(ex.getMessage());
+
  
     }
 }
