@@ -7,6 +7,8 @@ import org.springframework.web.service.annotation.DeleteExchange;
 import com.neel.springboot1.Entity.Student;
 import com.neel.springboot1.Services.StudentService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -34,7 +36,7 @@ public class StudentController {
     }
     
     @PostMapping("/create")
-    public void  createStudent(@RequestBody Student student) {
+    public void  createStudent(@Valid @RequestBody Student student) {
           studentService.createStudentService(student);
 
    }
@@ -46,18 +48,18 @@ public class StudentController {
    
 
    @GetMapping("/{id}")
-   public Student getStudentById(@PathVariable Long id) {
+   public Student getStudentById(@Valid @PathVariable Long id) {
        return studentService.getStudentByIdService(id);
    }
    
    @PutMapping("students/{id}")
-   public void updateStudent(@PathVariable Long id, @RequestBody Student updatedStudent) {
+   public void updateStudent(@Valid @PathVariable Long id, @RequestBody Student updatedStudent) {
        
          studentService.updateStudentService(id, updatedStudent);   
    }
     
    @DeleteMapping("/students/{id}")
-   public void deleteStudent(@PathVariable Long id) {
+   public void deleteStudent(@Valid@PathVariable Long id) {
        studentService.deleteByIdService(id);
    }
 }
